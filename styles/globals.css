@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables */
+:root {
+  --background: 220 13% 9%;
+  --foreground: 210 40% 98%;
+  --card: 220 13% 14%;
+  --card-foreground: 210 40% 98%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 220 13% 9%;
+  --secondary: 262 80% 50%;
+  --secondary-foreground: 210 40% 98%;
+  --accent: 190 100% 50%;
+  --accent-foreground: 220 13% 9%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 14% 34%;
+  --border: 217 33% 17%;
+  --radius: 0.75rem;
+}
+
+* {
+  @apply box-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Glass effect */
+.glass {
+  @apply bg-glass/50 backdrop-blur-lg border border-white/[0.15] rounded-lg;
+}
+
+.glass-dark {
+  @apply bg-black/40 backdrop-blur-md border border-white/[0.1];
+}
+
+/* Gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, rgb(59, 130, 246) 0%, rgb(139, 92, 246) 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, rgb(14, 165, 233) 0%, rgb(59, 130, 246) 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, rgb(6, 182, 212) 0%, rgb(14, 165, 233) 100%);
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0)
+  );
+  background-size: 1000px 100%;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(30, 41, 59);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(59, 130, 246);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(37, 99, 235);
+}
+
+/* Selection color */
+::selection {
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Code blocks */
+code {
+  @apply px-2 py-1 bg-muted rounded text-sm font-mono;
+}
+
+pre {
+  @apply p-4 bg-muted rounded-lg overflow-x-auto;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
